@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Right Call — A Shine Branching Scenario</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0f1724;
+    --surface: #1a2435;
+    --surface-elevated: #243044;
+    --text: #e8ecf2;
+    --text-secondary: #8a9bb5;
+    --accent: #f0a050;
+    --accent-glow: rgba(240, 160, 80, 0.15);
+    --accent-soft: rgba(240, 160, 80, 0.08);
+    --positive: #5cb87a;
+    --caution: #e8b84a;
+    --concern: #d4645c;
+    --radius: 12px;
+    --radius-sm: 8px;
+    --transition: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── Layout ── */
+  .app {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 24px 20px 80px;
+  }
+
+  /* ── Title Screen ── */
+  .title-screen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 85vh;
+    text-align: center;
+    animation: fadeIn 1s ease;
+  }
+
+  .title-screen h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 6vw, 3.4rem);
+    color: var(--accent);
+    margin-bottom: 8px;
+    letter-spacing: -0.02em;
+  }
+
+  .title-screen .subtitle {
+    font-size: 1rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    margin-bottom: 24px;
+  }
+
+  .title-screen .description {
+    font-size: 1.05rem;
+    color: var(--text-secondary);
+    max-width: 480px;
+    margin-bottom: 48px;
+    line-height: 1.7;
+  }
+
+  .btn-start {
+    background: var(--accent);
+    color: var(--bg);
+    border: none;
+    padding: 16px 48px;
+    font-size: 1rem;
+    font-weight: 700;
+    font-family: inherit;
+    border-radius: 50px;
+    cursor: pointer;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: var(--transition);
+    box-shadow: 0 4px 24px rgba(240, 160, 80, 0.3);
+  }
+
+  .btn-start:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(240, 160, 80, 0.4);
+  }
+
+  /* ── Progress Bar ── */
+  .progress-bar {
+    width: 100%;
+    height: 4px;
+    background: var(--surface);
+    border-radius: 2px;
+    margin-bottom: 32px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 2px;
+    transition: width 0.6s ease;
+  }
+
+  .step-label {
+    text-align: center;
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    margin-bottom: 24px;
+  }
+
+  /* ── Image Carousel ── */
+  .image-stage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin-bottom: 28px;
+    background: var(--surface);
+  }
+
+  .image-stage img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity var(--image-fade-duration, 2s) ease;
+  }
+
+  .image-stage img.active {
+    opacity: 1;
+  }
+
+  .image-stage .placeholder {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    gap: 8px;
+  }
+
+  .image-stage .placeholder svg {
+    width: 48px;
+    height: 48px;
+    opacity: 0.3;
+  }
+
+  /* ── Consequence ── */
+  .consequence {
+    background: var(--accent-soft);
+    border-left: 3px solid var(--accent);
+    padding: 16px 20px;
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    margin-bottom: 24px;
+    font-size: 0.95rem;
+    color: var(--text);
+    line-height: 1.7;
+    animation: slideIn 0.5s ease;
+  }
+
+  /* ── Scene Text ── */
+  .scene-text {
+    font-size: 1.05rem;
+    line-height: 1.75;
+    margin-bottom: 24px;
+    color: var(--text);
+    animation: fadeIn 0.6s ease;
+  }
+
+  .scene-prompt {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 20px;
+    animation: fadeIn 0.8s ease;
+  }
+
+  /* ── Audio Controls ── */
+  .audio-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+    padding: 12px 16px;
+    background: var(--surface);
+    border-radius: var(--radius-sm);
+  }
+
+  .btn-audio {
+    background: none;
+    border: 2px solid var(--accent);
+    color: var(--accent);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+    flex-shrink: 0;
+  }
+
+  .btn-audio:hover {
+    background: var(--accent);
+    color: var(--bg);
+  }
+
+  .btn-audio svg {
+    width: 18px;
+    height: 18px;
+    fill: currentColor;
+  }
+
+  .audio-progress {
+    flex: 1;
+    height: 4px;
+    background: var(--surface-elevated);
+    border-radius: 2px;
+    overflow: hidden;
+    cursor: pointer;
+  }
+
+  .audio-progress-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 2px;
+    transition: width 0.1s linear;
+    width: 0%;
+  }
+
+  .audio-time {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    min-width: 36px;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .audio-status {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    font-style: italic;
+  }
+
+  /* ── Choice Buttons ── */
+  .choices {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    animation: fadeIn 0.5s ease;
+  }
+
+  .choices.hidden { display: none; }
+
+  .btn-choice {
+    background: var(--surface);
+    border: 1px solid var(--surface-elevated);
+    color: var(--text);
+    padding: 18px 20px;
+    font-size: 0.95rem;
+    font-family: inherit;
+    text-align: left;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: var(--transition);
+    line-height: 1.5;
+  }
+
+  .btn-choice:hover {
+    background: var(--surface-elevated);
+    border-color: var(--accent);
+    transform: translateX(4px);
+  }
+
+  .btn-choice:active {
+    transform: translateX(2px);
+  }
+
+  /* ── Final Screen ── */
+  .final-screen {
+    animation: fadeIn 0.8s ease;
+  }
+
+  .outcome-badge {
+    display: inline-block;
+    padding: 8px 20px;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 20px;
+  }
+
+  .outcome-badge.excellent { background: var(--positive); color: #fff; }
+  .outcome-badge.good { background: var(--caution); color: var(--bg); }
+  .outcome-badge.adequate { background: var(--text-secondary); color: var(--bg); }
+  .outcome-badge.poor { background: var(--concern); color: #fff; }
+
+  .outcome-description {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: var(--text);
+    margin-bottom: 32px;
+    white-space: pre-line;
+  }
+
+  .score-display {
+    text-align: center;
+    margin-bottom: 32px;
+    padding: 24px;
+    background: var(--surface);
+    border-radius: var(--radius);
+  }
+
+  .score-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    color: var(--accent);
+  }
+
+  .score-label {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  .path-review {
+    margin-bottom: 32px;
+  }
+
+  .path-review h3 {
+    font-size: 1rem;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 16px;
+  }
+
+  .path-step {
+    padding: 12px 16px;
+    background: var(--surface);
+    border-radius: var(--radius-sm);
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .path-step-number {
+    color: var(--accent);
+    font-weight: 700;
+    min-width: 24px;
+  }
+
+  .btn-restart {
+    background: none;
+    border: 2px solid var(--accent);
+    color: var(--accent);
+    padding: 14px 36px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    font-family: inherit;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: var(--transition);
+    display: block;
+    margin: 0 auto;
+  }
+
+  .btn-restart:hover {
+    background: var(--accent);
+    color: var(--bg);
+  }
+
+  /* ── Animations ── */
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateX(-12px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 600px) {
+    .app { padding: 16px 16px 60px; }
+    .btn-choice { padding: 16px; font-size: 0.9rem; }
+    .image-stage { aspect-ratio: 4 / 3; }
+  }
+</style>
+</head>
+<body>
+
+<div class="app" id="app"></div>
+
+<script>
+// ── State ──
+let scenario = null;
+let currentNodeId = null;
+let score = 0;
+let maxPossibleScore = 0;
+let choicePath = [];
+let currentAudio = null;
+let imageTimer = null;
+
+// ── Boot ──
+async function init() {
+  try {
+    const res = await fetch('scenario.json');
+    scenario = await res.json();
+    calculateMaxScore();
+    showTitleScreen();
+  } catch (e) {
+    document.getElementById('app').innerHTML =
+      '<p style="color:var(--concern);padding:40px;text-align:center;">Could not load scenario data. Make sure scenario.json is in the same directory.</p>';
+  }
+}
+
+function calculateMaxScore() {
+  // Walk the tree to find the maximum possible score
+  function walkMax(nodeId, accumulated) {
+    const node = scenario.nodes[nodeId];
+    if (!node || node.isFinal || !node.choices || node.choices.length === 0) return accumulated;
+    let best = 0;
+    for (const choice of node.choices) {
+      const pathScore = walkMax(choice.nextNodeId, accumulated + choice.score);
+      if (pathScore > best) best = pathScore;
+    }
+    return best;
+  }
+  maxPossibleScore = walkMax('start', 0);
+}
+
+// ── Title Screen ──
+function showTitleScreen() {
+  const app = document.getElementById('app');
+  app.innerHTML = `
+    <div class="title-screen">
+      <h1>${scenario.title}</h1>
+      <div class="subtitle">${scenario.subtitle}</div>
+      <div class="description">${scenario.description}</div>
+      <button class="btn-start" onclick="startScenario()">Begin</button>
+    </div>
+  `;
+}
+
+// ── Start ──
+function startScenario() {
+  score = 0;
+  choicePath = [];
+  currentNodeId = 'start';
+  renderNode();
+}
+
+// ── Render a scenario node ──
+function renderNode() {
+  stopAudio();
+  clearImageTimer();
+
+  const node = scenario.nodes[currentNodeId];
+  if (!node) return;
+
+  if (node.isFinal) {
+    renderFinalScreen(node);
+    return;
+  }
+
+  // Calculate progress (rough estimate based on node depth)
+  const depth = choicePath.length;
+  const progressPct = Math.min((depth / 5) * 100, 100);
+
+  const app = document.getElementById('app');
+  app.innerHTML = `
+    <div class="progress-bar">
+      <div class="progress-fill" style="width: ${progressPct}%"></div>
+    </div>
+    <div class="step-label">Decision ${depth + 1} of 5</div>
+
+    <div class="image-stage" id="imageStage">
+      ${node.images && node.images.length > 0
+        ? node.images.map((src, i) => `<img src="${src}" alt="" data-index="${i}" onerror="this.style.display='none'">`).join('')
+        : ''}
+      <div class="placeholder" id="imagePlaceholder">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="3" y="3" width="18" height="18" rx="2"/>
+          <circle cx="8.5" cy="8.5" r="1.5"/>
+          <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>
+        </svg>
+        <span>Scene images will appear here</span>
+      </div>
+    </div>
+
+    ${node.consequence ? `<div class="consequence">${node.consequence}</div>` : ''}
+
+    ${node.narrationFile ? `
+      <div class="audio-controls" id="audioControls">
+        <button class="btn-audio" id="btnAudio" onclick="toggleAudio()">
+          <svg viewBox="0 0 24 24" id="audioIcon">
+            <polygon points="5 3 19 12 5 21 5 3"/>
+          </svg>
+        </button>
+        <div class="audio-progress" id="audioProgressBar" onclick="seekAudio(event)">
+          <div class="audio-progress-fill" id="audioProgressFill"></div>
+        </div>
+        <div class="audio-time" id="audioTime">0:00</div>
+      </div>
+    ` : ''}
+
+    <div class="scene-text">${formatText(node.scene)}</div>
+    <div class="scene-prompt">${node.prompt}</div>
+
+    <div class="choices" id="choices">
+      ${node.choices.map((c, i) => `
+        <button class="btn-choice" onclick="makeChoice(${i})">${c.text}</button>
+      `).join('')}
+    </div>
+  `;
+
+  // Start image crossfade
+  startImageCrossfade(node.images);
+
+  // Load audio
+  if (node.narrationFile) {
+    loadAudio(node.narrationFile);
+  }
+
+  // Scroll to top
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ── Text formatting ──
+function formatText(text) {
+  return text.replace(/\n\n/g, '</p><p>').replace(/^/, '<p>').replace(/$/, '</p>');
+}
+
+// ── Image Crossfade ──
+function startImageCrossfade(images) {
+  if (!images || images.length === 0) return;
+
+  const stage = document.getElementById('imageStage');
+  const imgs = stage.querySelectorAll('img');
+  const placeholder = document.getElementById('imagePlaceholder');
+
+  if (imgs.length === 0) return;
+
+  // Set fade duration from settings
+  const fadeDuration = scenario.settings?.imageFadeDuration || 2000;
+  const displayDuration = scenario.settings?.imageDisplayDuration || 4000;
+  stage.style.setProperty('--image-fade-duration', fadeDuration + 'ms');
+
+  let currentIndex = 0;
+  let loadedAny = false;
+
+  // Check which images actually loaded
+  const checkLoaded = () => {
+    imgs.forEach(img => {
+      if (img.naturalWidth > 0) loadedAny = true;
+    });
+    if (loadedAny && placeholder) placeholder.style.display = 'none';
+  };
+
+  // Wait a beat for images to load
+  setTimeout(checkLoaded, 500);
+
+  // Activate first image
+  if (imgs[0]) imgs[0].classList.add('active');
+
+  if (imgs.length <= 1) return;
+
+  // Cycle through images
+  imageTimer = setInterval(() => {
+    imgs[currentIndex]?.classList.remove('active');
+    currentIndex = (currentIndex + 1) % imgs.length;
+    imgs[currentIndex]?.classList.add('active');
+    checkLoaded();
+  }, displayDuration + fadeDuration);
+}
+
+function clearImageTimer() {
+  if (imageTimer) {
+    clearInterval(imageTimer);
+    imageTimer = null;
+  }
+}
+
+// ── Audio ──
+function loadAudio(file) {
+  currentAudio = new Audio(file);
+  currentAudio.addEventListener('timeupdate', updateAudioProgress);
+  currentAudio.addEventListener('ended', onAudioEnded);
+  currentAudio.addEventListener('error', onAudioError);
+  currentAudio.addEventListener('loadedmetadata', () => {
+    updateTimeDisplay(0, currentAudio.duration);
+  });
+}
+
+function toggleAudio() {
+  if (!currentAudio) return;
+  if (currentAudio.paused) {
+    currentAudio.play().catch(() => {});
+    updateAudioIcon(true);
+  } else {
+    currentAudio.pause();
+    updateAudioIcon(false);
+  }
+}
+
+function updateAudioIcon(playing) {
+  const icon = document.getElementById('audioIcon');
+  if (!icon) return;
+  if (playing) {
+    icon.innerHTML = '<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>';
+  } else {
+    icon.innerHTML = '<polygon points="5 3 19 12 5 21 5 3"/>';
+  }
+}
+
+function updateAudioProgress() {
+  if (!currentAudio) return;
+  const pct = (currentAudio.currentTime / currentAudio.duration) * 100;
+  const fill = document.getElementById('audioProgressFill');
+  if (fill) fill.style.width = pct + '%';
+  updateTimeDisplay(currentAudio.currentTime, currentAudio.duration);
+}
+
+function updateTimeDisplay(current, duration) {
+  const el = document.getElementById('audioTime');
+  if (!el) return;
+  const fmt = (s) => {
+    const m = Math.floor(s / 60);
+    const sec = Math.floor(s % 60);
+    return m + ':' + (sec < 10 ? '0' : '') + sec;
+  };
+  el.textContent = isNaN(duration) ? '0:00' : fmt(current);
+}
+
+function seekAudio(e) {
+  if (!currentAudio || isNaN(currentAudio.duration)) return;
+  const bar = document.getElementById('audioProgressBar');
+  const rect = bar.getBoundingClientRect();
+  const pct = (e.clientX - rect.left) / rect.width;
+  currentAudio.currentTime = pct * currentAudio.duration;
+}
+
+function onAudioEnded() {
+  updateAudioIcon(false);
+}
+
+function onAudioError() {
+  const controls = document.getElementById('audioControls');
+  if (controls) {
+    controls.innerHTML = '<span class="audio-status">Audio file not found — read the scene text above</span>';
+  }
+}
+
+function stopAudio() {
+  if (currentAudio) {
+    currentAudio.pause();
+    currentAudio.removeEventListener('timeupdate', updateAudioProgress);
+    currentAudio.removeEventListener('ended', onAudioEnded);
+    currentAudio.removeEventListener('error', onAudioError);
+    currentAudio = null;
+  }
+}
+
+// ── Choice ──
+function makeChoice(index) {
+  const node = scenario.nodes[currentNodeId];
+  const choice = node.choices[index];
+
+  choicePath.push({
+    nodeId: currentNodeId,
+    choiceText: choice.text,
+    score: choice.score
+  });
+
+  score += choice.score;
+  currentNodeId = choice.nextNodeId;
+  renderNode();
+}
+
+// ── Final Screen ──
+function renderFinalScreen(node) {
+  stopAudio();
+  clearImageTimer();
+
+  const pct = maxPossibleScore > 0 ? Math.round((score / maxPossibleScore) * 100) : 0;
+
+  let badgeClass = 'poor';
+  if (pct >= 85) badgeClass = 'excellent';
+  else if (pct >= 65) badgeClass = 'good';
+  else if (pct >= 40) badgeClass = 'adequate';
+
+  const app = document.getElementById('app');
+  app.innerHTML = `
+    <div class="final-screen">
+      <div class="progress-bar">
+        <div class="progress-fill" style="width: 100%"></div>
+      </div>
+
+      <div class="image-stage" id="imageStage">
+        ${node.images && node.images.length > 0
+          ? node.images.map((src, i) => `<img src="${src}" alt="" data-index="${i}" onerror="this.style.display='none'">`).join('')
+          : ''}
+        <div class="placeholder" id="imagePlaceholder">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <rect x="3" y="3" width="18" height="18" rx="2"/>
+            <circle cx="8.5" cy="8.5" r="1.5"/>
+            <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>
+          </svg>
+          <span>Outcome image</span>
+        </div>
+      </div>
+
+      ${node.narrationFile ? `
+        <div class="audio-controls" id="audioControls">
+          <button class="btn-audio" id="btnAudio" onclick="toggleAudio()">
+            <svg viewBox="0 0 24 24" id="audioIcon">
+              <polygon points="5 3 19 12 5 21 5 3"/>
+            </svg>
+          </button>
+          <div class="audio-progress" id="audioProgressBar" onclick="seekAudio(event)">
+            <div class="audio-progress-fill" id="audioProgressFill"></div>
+          </div>
+          <div class="audio-time" id="audioTime">0:00</div>
+        </div>
+      ` : ''}
+
+      <div class="outcome-badge ${badgeClass}">${node.outcomeLabel}</div>
+
+      <div class="score-display">
+        <div class="score-number">${pct}%</div>
+        <div class="score-label">Integrity Score</div>
+      </div>
+
+      <div class="outcome-description">${node.outcomeDescription}</div>
+
+      <div class="path-review">
+        <h3>Your Path</h3>
+        ${choicePath.map((step, i) => `
+          <div class="path-step">
+            <span class="path-step-number">${i + 1}</span>
+            <span>${step.choiceText}</span>
+          </div>
+        `).join('')}
+      </div>
+
+      <button class="btn-restart" onclick="startScenario()">Try Again</button>
+    </div>
+  `;
+
+  // Start image crossfade on final screen too
+  startImageCrossfade(node.images);
+
+  // Load audio
+  if (node.narrationFile) {
+    loadAudio(node.narrationFile);
+  }
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ── Go ──
+init();
+</script>
+
+</body>
+</html>
