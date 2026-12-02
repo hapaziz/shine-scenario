@@ -45,7 +45,6 @@
     z-index: 0;
     pointer-events: none;
     background:
-      /* Subtle medical cross pattern */
       radial-gradient(circle at 20% 30%, rgba(0, 92, 149, 0.08) 0%, transparent 50%),
       radial-gradient(circle at 80% 70%, rgba(0, 93, 86, 0.08) 0%, transparent 50%),
       radial-gradient(circle at 50% 50%, rgba(27, 168, 225, 0.03) 0%, transparent 70%);
@@ -59,10 +58,8 @@
     pointer-events: none;
     opacity: 0.04;
     background-image:
-      /* Healthcare cross grid pattern */
       linear-gradient(rgba(27, 168, 225, 1) 1px, transparent 1px),
       linear-gradient(90deg, rgba(27, 168, 225, 1) 1px, transparent 1px),
-      /* Plus/cross shapes scattered */
       radial-gradient(ellipse 2px 8px at 15% 25%, rgba(130, 195, 66, 0.8) 50%, transparent 50%),
       radial-gradient(ellipse 8px 2px at 15% 25%, rgba(130, 195, 66, 0.8) 50%, transparent 50%),
       radial-gradient(ellipse 2px 8px at 45% 65%, rgba(27, 168, 225, 0.6) 50%, transparent 50%),
@@ -81,11 +78,6 @@
       100% 100%, 100% 100%,
       100% 100%, 100% 100%,
       100% 100%, 100% 100%;
-  }
-
-  .app {
-    position: relative;
-    z-index: 1;
   }
 
   /* ── Layout ── */
@@ -179,7 +171,7 @@
     margin-bottom: 24px;
   }
 
-  /* ── Image Carousel ── */
+  /* ── Image Stage ── */
   .image-stage {
     position: relative;
     width: 100%;
@@ -198,7 +190,7 @@
     height: 100%;
     object-fit: cover;
     opacity: 0;
-    transition: opacity var(--image-fade-duration, 2s) ease;
+    transition: opacity 0.5s ease;
   }
 
   .image-stage img.active {
@@ -221,6 +213,24 @@
     width: 48px;
     height: 48px;
     opacity: 0.3;
+  }
+
+  .image-stage .preview-label {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 8px 16px;
+    background: linear-gradient(transparent, rgba(0,0,0,0.7));
+    color: #fff;
+    font-size: 0.8rem;
+    font-style: italic;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .image-stage .preview-label.active {
+    opacity: 1;
   }
 
   /* ── Consequence ── */
@@ -485,7 +495,7 @@ let score = 0;
 let maxPossibleScore = 0;
 let choicePath = [];
 let currentAudio = null;
-let imageTimer = null;
+let currentSceneImage = null;
 
 // ── Boot ──
 async function init() {
@@ -501,7 +511,6 @@ async function init() {
 }
 
 function calculateMaxScore() {
-  // Walk the tree to find the maximum possible score
   function walkMax(nodeId, accumulated) {
     const node = scenario.nodes[nodeId];
     if (!node || node.isFinal || !node.choices || node.choices.length === 0) return accumulated;
@@ -539,7 +548,6 @@ function startScenario() {
 // ── Render a scenario node ──
 function renderNode() {
   stopAudio();
-  clearImageTimer();
 
   const node = scenario.nodes[currentNodeId];
   if (!node) return;
@@ -549,9 +557,17 @@ function renderNode() {
     return;
   }
 
-  // Calculate progress (rough estimate based on node depth)
+  currentSceneImage = node.sceneImage || null;
+
   const depth = choicePath.length;
   const progressPct = Math.min((depth / 5) * 100, 100);
+
+  // Collect all images for this node (scene + choice previews) for preloading
+  const allImages = [];
+  if (node.sceneImage) allImages.push(node.sceneImage);
+  if (node.choices) {
+    node.choices.forEach(c => { if (c.choiceImage) allImages.push(c.choiceImage); });
+  }
 
   const app = document.getElementById('app');
   app.innerHTML = `
@@ -561,17 +577,19 @@ function renderNode() {
     <div class="step-label">Decision ${depth + 1} of 5</div>
 
     <div class="image-stage" id="imageStage">
-      ${node.images && node.images.length > 0
-        ? node.images.map((src, i) => `<img src="${src}" alt="" data-index="${i}" onerror="this.style.display='none'">`).join('')
-        : ''}
-      <div class="placeholder" id="imagePlaceholder">
+      ${node.sceneImage ? `<img src="${node.sceneImage}" alt="Scene" class="active" id="sceneImg" onerror="this.style.display='none'; document.getElementById('imagePlaceholder').style.display='flex';">` : ''}
+      ${node.choices ? node.choices.map((c, i) =>
+        c.choiceImage ? `<img src="${c.choiceImage}" alt="Choice ${i+1} preview" id="choiceImg${i}" onerror="this.style.display='none';">` : ''
+      ).join('') : ''}
+      <div class="placeholder" id="imagePlaceholder" ${node.sceneImage ? 'style="display:none;"' : ''}>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
           <rect x="3" y="3" width="18" height="18" rx="2"/>
           <circle cx="8.5" cy="8.5" r="1.5"/>
           <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>
         </svg>
-        <span>Scene images will appear here</span>
+        <span>Scene image will appear here</span>
       </div>
+      <div class="preview-label" id="previewLabel"></div>
     </div>
 
     ${node.consequence ? `<div class="consequence">${node.consequence}</div>` : ''}
@@ -595,13 +613,15 @@ function renderNode() {
 
     <div class="choices" id="choices">
       ${node.choices.map((c, i) => `
-        <button class="btn-choice" onclick="makeChoice(${i})">${c.text}</button>
+        <button class="btn-choice"
+          onclick="makeChoice(${i})"
+          onmouseenter="previewChoiceImage(${i})"
+          onmouseleave="restoreSceneImage()"
+          ontouchstart="previewChoiceImage(${i})"
+        >${c.text}</button>
       `).join('')}
     </div>
   `;
-
-  // Start image crossfade
-  startImageCrossfade(node.images);
 
   // Load audio
   if (node.narrationFile) {
@@ -612,59 +632,61 @@ function renderNode() {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
+// ── Image Preview on Hover ──
+function previewChoiceImage(index) {
+  const node = scenario.nodes[currentNodeId];
+  const choice = node.choices[index];
+  if (!choice || !choice.choiceImage) return;
+
+  // Hide scene image
+  const sceneImg = document.getElementById('sceneImg');
+  if (sceneImg) sceneImg.classList.remove('active');
+
+  // Hide all other choice images
+  node.choices.forEach((c, i) => {
+    const img = document.getElementById('choiceImg' + i);
+    if (img) img.classList.remove('active');
+  });
+
+  // Show this choice's image
+  const choiceImg = document.getElementById('choiceImg' + index);
+  if (choiceImg && choiceImg.style.display !== 'none') {
+    choiceImg.classList.add('active');
+  }
+
+  // Show preview label
+  const label = document.getElementById('previewLabel');
+  if (label) {
+    label.textContent = 'Preview: Choice ' + (index + 1);
+    label.classList.add('active');
+  }
+}
+
+function restoreSceneImage() {
+  const node = scenario.nodes[currentNodeId];
+
+  // Hide all choice images
+  if (node.choices) {
+    node.choices.forEach((c, i) => {
+      const img = document.getElementById('choiceImg' + i);
+      if (img) img.classList.remove('active');
+    });
+  }
+
+  // Show scene image
+  const sceneImg = document.getElementById('sceneImg');
+  if (sceneImg && sceneImg.style.display !== 'none') {
+    sceneImg.classList.add('active');
+  }
+
+  // Hide preview label
+  const label = document.getElementById('previewLabel');
+  if (label) label.classList.remove('active');
+}
+
 // ── Text formatting ──
 function formatText(text) {
   return text.replace(/\n\n/g, '</p><p>').replace(/^/, '<p>').replace(/$/, '</p>');
-}
-
-// ── Image Crossfade ──
-function startImageCrossfade(images) {
-  if (!images || images.length === 0) return;
-
-  const stage = document.getElementById('imageStage');
-  const imgs = stage.querySelectorAll('img');
-  const placeholder = document.getElementById('imagePlaceholder');
-
-  if (imgs.length === 0) return;
-
-  // Set fade duration from settings
-  const fadeDuration = scenario.settings?.imageFadeDuration || 2000;
-  const displayDuration = scenario.settings?.imageDisplayDuration || 4000;
-  stage.style.setProperty('--image-fade-duration', fadeDuration + 'ms');
-
-  let currentIndex = 0;
-  let loadedAny = false;
-
-  // Check which images actually loaded
-  const checkLoaded = () => {
-    imgs.forEach(img => {
-      if (img.naturalWidth > 0) loadedAny = true;
-    });
-    if (loadedAny && placeholder) placeholder.style.display = 'none';
-  };
-
-  // Wait a beat for images to load
-  setTimeout(checkLoaded, 500);
-
-  // Activate first image
-  if (imgs[0]) imgs[0].classList.add('active');
-
-  if (imgs.length <= 1) return;
-
-  // Cycle through images
-  imageTimer = setInterval(() => {
-    imgs[currentIndex]?.classList.remove('active');
-    currentIndex = (currentIndex + 1) % imgs.length;
-    imgs[currentIndex]?.classList.add('active');
-    checkLoaded();
-  }, displayDuration + fadeDuration);
-}
-
-function clearImageTimer() {
-  if (imageTimer) {
-    clearInterval(imageTimer);
-    imageTimer = null;
-  }
 }
 
 // ── Audio ──
@@ -766,7 +788,6 @@ function makeChoice(index) {
 // ── Final Screen ──
 function renderFinalScreen(node) {
   stopAudio();
-  clearImageTimer();
 
   const pct = maxPossibleScore > 0 ? Math.round((score / maxPossibleScore) * 100) : 0;
 
@@ -783,10 +804,8 @@ function renderFinalScreen(node) {
       </div>
 
       <div class="image-stage" id="imageStage">
-        ${node.images && node.images.length > 0
-          ? node.images.map((src, i) => `<img src="${src}" alt="" data-index="${i}" onerror="this.style.display='none'">`).join('')
-          : ''}
-        <div class="placeholder" id="imagePlaceholder">
+        ${node.sceneImage ? `<img src="${node.sceneImage}" alt="Outcome" class="active" onerror="this.style.display='none'; document.getElementById('imagePlaceholder').style.display='flex';">` : ''}
+        <div class="placeholder" id="imagePlaceholder" ${node.sceneImage ? 'style="display:none;"' : ''}>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
             <rect x="3" y="3" width="18" height="18" rx="2"/>
             <circle cx="8.5" cy="8.5" r="1.5"/>
@@ -832,9 +851,6 @@ function renderFinalScreen(node) {
       <button class="btn-restart" onclick="startScenario()">Try Again</button>
     </div>
   `;
-
-  // Start image crossfade on final screen too
-  startImageCrossfade(node.images);
 
   // Load audio
   if (node.narrationFile) {

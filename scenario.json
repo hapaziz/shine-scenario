@@ -3,15 +3,13 @@
   "subtitle": "A Shine Branching Scenario",
   "description": "You've just started a new position at a healthcare company. Your character is about to be tested in ways you didn't expect.",
   "settings": {
-    "imageFadeDuration": 2000,
-    "imageDisplayDuration": 4000,
     "choiceDelayAfterNarration": 500
   },
   "nodes": {
     "start": {
       "id": "start",
       "narrationFile": "audio/start.mp3",
-      "images": ["images/start_1.jpg", "images/start_2.jpg", "images/start_3.jpg"],
+      "sceneImage": "images/start.jpg",
       "consequence": "",
       "scene": "It's your third week at AdventHealth. You're still learning names, still figuring out the coffee machine. Your supervisor, Dana, has been great — patient, encouraging, clearly invested in your success.\n\nThis morning, you arrive early and notice a stack of patient intake forms left on the break room table — unattended, with personal information visible. Dana walks in behind you.",
       "prompt": "Dana says, \"Oh, those — Kevin from night shift was supposed to file them. Can you just set them on his desk?\" But you can see names, addresses, dates of birth. This isn't right. What do you do?",
@@ -19,17 +17,20 @@
         {
           "text": "Secure the forms yourself and mention the privacy concern to Dana.",
           "nextNodeId": "1A",
-          "score": 30
+          "score": 30,
+          "choiceImage": "images/start_choice1.jpg"
         },
         {
           "text": "Put them on Kevin's desk as Dana asked — she's your boss.",
           "nextNodeId": "1B",
-          "score": 10
+          "score": 10,
+          "choiceImage": "images/start_choice2.jpg"
         },
         {
           "text": "Leave them where they are. Not your problem yet.",
           "nextNodeId": "1C",
-          "score": 0
+          "score": 0,
+          "choiceImage": "images/start_choice3.jpg"
         }
       ]
     },
@@ -37,7 +38,7 @@
     "1A": {
       "id": "1A",
       "narrationFile": "audio/1A.mp3",
-      "images": ["images/1A_1.jpg", "images/1A_2.jpg"],
+      "sceneImage": "images/1A.jpg",
       "consequence": "You gathered the forms, placed them in a secure folder, and told Dana you were concerned about the privacy exposure. She paused, then nodded. \"You're right. That shouldn't have been out there. Good catch.\"",
       "scene": "Later that day, you overhear two coworkers, Marcus and Tina, talking in the hallway. Marcus is complaining about a patient who was rude to him. He starts reading aloud from the patient's chart on his phone — diagnosis, medications, everything — while Tina laughs.",
       "prompt": "You're new. They're not. What do you do?",
@@ -45,17 +46,20 @@
         {
           "text": "Walk over and say something directly — that's a HIPAA violation.",
           "nextNodeId": "2A",
-          "score": 30
+          "score": 30,
+          "choiceImage": "images/1A_choice1.jpg"
         },
         {
           "text": "Report it privately to Dana without confronting them.",
           "nextNodeId": "2B",
-          "score": 25
+          "score": 25,
+          "choiceImage": "images/1A_choice2.jpg"
         },
         {
           "text": "Mind your own business. You're still the new person.",
           "nextNodeId": "2C",
-          "score": 5
+          "score": 5,
+          "choiceImage": "images/1A_choice3.jpg"
         }
       ]
     },
@@ -63,7 +67,7 @@
     "1B": {
       "id": "1B",
       "narrationFile": "audio/1B.mp3",
-      "images": ["images/1B_1.jpg", "images/1B_2.jpg"],
+      "sceneImage": "images/1B.jpg",
       "consequence": "You moved the forms to Kevin's desk as asked. But on the way, you passed three other employees who could see the patient names. Nothing happened — this time.",
       "scene": "A few days later, Dana pulls you aside. \"We got flagged in an internal audit — patient intake forms were found unsecured in the break room. They're asking who was involved.\" She looks at you. \"I told them Kevin left them out. But you and I were both there that morning.\"",
       "prompt": "Dana seems to want you to stay quiet and let Kevin take the fall. What do you do?",
@@ -71,17 +75,20 @@
         {
           "text": "Tell the truth — you saw the forms and moved them without securing them properly.",
           "nextNodeId": "2D",
-          "score": 25
+          "score": 25,
+          "choiceImage": "images/1B_choice1.jpg"
         },
         {
           "text": "Stay quiet. Dana's your supervisor and she's handling it.",
           "nextNodeId": "2E",
-          "score": 5
+          "score": 5,
+          "choiceImage": "images/1B_choice2.jpg"
         },
         {
           "text": "Agree it was Kevin's fault, but suggest better procedures going forward.",
           "nextNodeId": "2F",
-          "score": 10
+          "score": 10,
+          "choiceImage": "images/1B_choice3.jpg"
         }
       ]
     },
@@ -89,7 +96,7 @@
     "1C": {
       "id": "1C",
       "narrationFile": "audio/1C.mp3",
-      "images": ["images/1C_1.jpg", "images/1C_2.jpg"],
+      "sceneImage": "images/1C.jpg",
       "consequence": "You walked past the forms. By lunchtime, two other employees mentioned seeing patient names on the break room table. Someone posted about it on social media — without naming the company, but still.",
       "scene": "Dana calls an emergency team meeting. She's clearly stressed. \"Someone left protected health information in a common area and it may have been seen by unauthorized people. This is a reportable incident.\" She scans the room. \"Did anyone see anything this morning?\"",
       "prompt": "You saw the forms first thing. You know exactly when and where. What do you do?",
@@ -97,12 +104,14 @@
         {
           "text": "Speak up honestly — you saw them and should have acted.",
           "nextNodeId": "2G",
-          "score": 20
+          "score": 20,
+          "choiceImage": "images/1C_choice1.jpg"
         },
         {
           "text": "Stay silent. You didn't leave them there.",
           "nextNodeId": "2H",
-          "score": 0
+          "score": 0,
+          "choiceImage": "images/1C_choice2.jpg"
         }
       ]
     },
@@ -110,7 +119,7 @@
     "2A": {
       "id": "2A",
       "narrationFile": "audio/2A.mp3",
-      "images": ["images/2A_1.jpg", "images/2A_2.jpg", "images/2A_3.jpg"],
+      "sceneImage": "images/2A.jpg",
       "consequence": "You walked over calmly. \"Hey — I don't think we should be reading patient info out here.\" Marcus looked annoyed, but Tina put her phone away immediately. \"Yeah, you're right,\" she said. Marcus muttered something and walked off.",
       "scene": "The next morning, Marcus corners you by the elevators. \"So you're the hall monitor now? I've been here four years. You've been here three weeks.\" He's not threatening, but he's clearly trying to intimidate you. Other people are watching.",
       "prompt": "How do you handle Marcus?",
@@ -118,17 +127,20 @@
         {
           "text": "Stay calm: \"I wasn't trying to call you out. I just don't want any of us to get in trouble.\"",
           "nextNodeId": "3A",
-          "score": 30
+          "score": 30,
+          "choiceImage": "images/2A_choice1.jpg"
         },
         {
           "text": "Apologize and back down to keep the peace.",
           "nextNodeId": "3B",
-          "score": 5
+          "score": 5,
+          "choiceImage": "images/2A_choice2.jpg"
         },
         {
           "text": "Report Marcus's behavior to HR — this feels like retaliation.",
           "nextNodeId": "3C",
-          "score": 15
+          "score": 15,
+          "choiceImage": "images/2A_choice3.jpg"
         }
       ]
     },
@@ -136,7 +148,7 @@
     "2B": {
       "id": "2B",
       "narrationFile": "audio/2B.mp3",
-      "images": ["images/2B_1.jpg", "images/2B_2.jpg"],
+      "sceneImage": "images/2B.jpg",
       "consequence": "You went to Dana privately and described what you heard. She thanked you and said she'd handle it. You later learned both Marcus and Tina received formal reminders about HIPAA compliance.",
       "scene": "A week later, Dana offers you a chance to join the company's Patient Privacy Committee — a volunteer role that meets monthly. \"You've shown good instincts,\" she says. \"But I should tell you, some people on the team think the committee is a waste of time.\"",
       "prompt": "Do you join?",
@@ -144,12 +156,14 @@
         {
           "text": "Yes — this is a chance to make a real difference, even if it's unpopular.",
           "nextNodeId": "3A",
-          "score": 25
+          "score": 25,
+          "choiceImage": "images/2B_choice1.jpg"
         },
         {
           "text": "Decline — you're still new and don't want to draw more attention.",
           "nextNodeId": "3D",
-          "score": 10
+          "score": 10,
+          "choiceImage": "images/2B_choice2.jpg"
         }
       ]
     },
@@ -157,7 +171,7 @@
     "2C": {
       "id": "2C",
       "narrationFile": "audio/2C.mp3",
-      "images": ["images/2C_1.jpg", "images/2C_2.jpg"],
+      "sceneImage": "images/2C.jpg",
       "consequence": "You kept walking. A week later, the patient whose chart Marcus was reading filed a complaint — she'd heard from a friend that \"people at the clinic were talking about her.\" An investigation began.",
       "scene": "The compliance officer interviews everyone on the floor. When it's your turn, she asks: \"Have you ever witnessed any employee discussing patient information in a non-secure area?\"",
       "prompt": "You know exactly what you saw. What do you say?",
@@ -165,12 +179,14 @@
         {
           "text": "Tell the truth about what you witnessed.",
           "nextNodeId": "3E",
-          "score": 20
+          "score": 20,
+          "choiceImage": "images/2C_choice1.jpg"
         },
         {
           "text": "\"Not that I can recall.\" You don't want to be a snitch.",
           "nextNodeId": "3F",
-          "score": 0
+          "score": 0,
+          "choiceImage": "images/2C_choice2.jpg"
         }
       ]
     },
@@ -178,7 +194,7 @@
     "2D": {
       "id": "2D",
       "narrationFile": "audio/2D.mp3",
-      "images": ["images/2D_1.jpg", "images/2D_2.jpg"],
+      "sceneImage": "images/2D.jpg",
       "consequence": "You told the auditor what happened — you saw the forms, moved them, but didn't secure them properly. Dana was surprised you spoke up. Kevin was relieved not to take the full blame alone.",
       "scene": "The audit results come back. The finding is minor — a process gap, not willful negligence. But Dana is now in an awkward position because her initial account to the auditors didn't mention your involvement. She pulls you aside: \"I wish you'd talked to me first before going to them.\"",
       "prompt": "How do you respond?",
@@ -186,12 +202,14 @@
         {
           "text": "\"I understand — but I had to be honest. I'd rather you hear it from me than find out later.\"",
           "nextNodeId": "3A",
-          "score": 25
+          "score": 25,
+          "choiceImage": "images/2D_choice1.jpg"
         },
         {
           "text": "Apologize for not giving her a heads-up, and ask how to rebuild trust.",
           "nextNodeId": "3G",
-          "score": 20
+          "score": 20,
+          "choiceImage": "images/2D_choice2.jpg"
         }
       ]
     },
@@ -199,7 +217,7 @@
     "2E": {
       "id": "2E",
       "narrationFile": "audio/2E.mp3",
-      "images": ["images/2E_1.jpg", "images/2E_2.jpg"],
+      "sceneImage": "images/2E.jpg",
       "consequence": "You stayed quiet. Kevin received a written warning. He's angry and confused — he knows he left the forms out, but he also knows he wasn't the only one who could have fixed it.",
       "scene": "Kevin approaches you in the parking lot. \"I heard you were there that morning too. Were you?\" He's not accusing — he looks tired and hurt. \"I just want to know if anyone else saw them before I get fired over this.\"",
       "prompt": "Kevin is looking you in the eye. What do you say?",
@@ -207,12 +225,14 @@
         {
           "text": "Tell him the truth — you saw them and you should have done more.",
           "nextNodeId": "3E",
-          "score": 15
+          "score": 15,
+          "choiceImage": "images/2E_choice1.jpg"
         },
         {
           "text": "\"I don't really remember that morning.\" Keep your distance.",
           "nextNodeId": "3F",
-          "score": 0
+          "score": 0,
+          "choiceImage": "images/2E_choice2.jpg"
         }
       ]
     },
@@ -220,7 +240,7 @@
     "2F": {
       "id": "2F",
       "narrationFile": "audio/2F.mp3",
-      "images": ["images/2F_1.jpg", "images/2F_2.jpg"],
+      "sceneImage": "images/2F.jpg",
       "consequence": "You went along with blaming Kevin but suggested the team create a better intake form procedure. Dana liked the idea and put you in charge of drafting it. Kevin still got the warning.",
       "scene": "While drafting the new procedure, you realize the current system has a bigger flaw: there's no chain-of-custody log for patient documents at all. Fixing it properly would mean admitting the problem is systemic — not just Kevin's mistake. Dana wants a quick, simple fix.",
       "prompt": "What do you put in the new procedure?",
@@ -228,12 +248,14 @@
         {
           "text": "The full solution — chain of custody, logging, secure handoffs. Even though it makes the original incident look worse.",
           "nextNodeId": "3G",
-          "score": 25
+          "score": 25,
+          "choiceImage": "images/2F_choice1.jpg"
         },
         {
           "text": "Dana's quick fix — a reminder sign in the break room and a checkbox on the form.",
           "nextNodeId": "3H",
-          "score": 10
+          "score": 10,
+          "choiceImage": "images/2F_choice2.jpg"
         }
       ]
     },
@@ -241,7 +263,7 @@
     "2G": {
       "id": "2G",
       "narrationFile": "audio/2G.mp3",
-      "images": ["images/2G_1.jpg", "images/2G_2.jpg"],
+      "sceneImage": "images/2G.jpg",
       "consequence": "You spoke up in the meeting. \"I saw the forms this morning when I came in. I should have secured them right away. I didn't, and I'm sorry.\" The room went quiet. Dana looked at you with a mix of surprise and respect.",
       "scene": "After the meeting, two things happen. Dana thanks you privately for being honest. But Kevin, who's now facing formal consequences, is upset: \"You saw them and didn't do anything either, but I'm the one getting written up?\"",
       "prompt": "Kevin has a point. How do you respond?",
@@ -249,12 +271,14 @@
         {
           "text": "\"You're right — I should have acted, and I told the team that. I'll talk to Dana about making sure the response is fair.\"",
           "nextNodeId": "3G",
-          "score": 25
+          "score": 25,
+          "choiceImage": "images/2G_choice1.jpg"
         },
         {
           "text": "\"I'm sorry, Kevin. I don't know what else to do.\"",
           "nextNodeId": "3E",
-          "score": 15
+          "score": 15,
+          "choiceImage": "images/2G_choice2.jpg"
         }
       ]
     },
@@ -262,7 +286,7 @@
     "2H": {
       "id": "2H",
       "narrationFile": "audio/2H.mp3",
-      "images": ["images/2H_1.jpg", "images/2H_2.jpg"],
+      "sceneImage": "images/2H.jpg",
       "consequence": "You said nothing. The investigation found that Kevin left the forms out, and he received a final written warning. But the social media post triggered a compliance review of the entire office. The atmosphere turned tense and suspicious.",
       "scene": "Two weeks later, an anonymous tip line is set up. A coworker whispers to you: \"Someone told compliance that you were in the break room that morning before anyone else. They might call you in.\"",
       "prompt": "The walls are closing in. What do you do?",
@@ -270,12 +294,14 @@
         {
           "text": "Go to compliance yourself before they come to you.",
           "nextNodeId": "3E",
-          "score": 15
+          "score": 15,
+          "choiceImage": "images/2H_choice1.jpg"
         },
         {
           "text": "Wait and see if they actually call you. Maybe it'll blow over.",
           "nextNodeId": "3F",
-          "score": 0
+          "score": 0,
+          "choiceImage": "images/2H_choice2.jpg"
         }
       ]
     },
@@ -283,7 +309,7 @@
     "3A": {
       "id": "3A",
       "narrationFile": "audio/3A.mp3",
-      "images": ["images/3A_1.jpg", "images/3A_2.jpg", "images/3A_3.jpg"],
+      "sceneImage": "images/3A.jpg",
       "consequence": "Your consistent honesty and courage have built a reputation. People may not always like what you say, but they trust you. Dana has started giving you more responsibility.",
       "scene": "Three months in. You're asked to train the next new hire. During orientation, the new person asks you: \"What's the culture really like here? Like, off the record — do people actually follow the rules, or is it one of those places where you just go along to get along?\"",
       "prompt": "This person is looking to you for the truth about this workplace. What do you tell them?",
@@ -291,17 +317,20 @@
         {
           "text": "Be honest: \"It's a work in progress. But the people who do the right thing here are the ones who earn respect. I'll have your back if you do the same.\"",
           "nextNodeId": "4A",
-          "score": 30
+          "score": 30,
+          "choiceImage": "images/3A_choice1.jpg"
         },
         {
           "text": "\"Just follow the handbook and you'll be fine.\" Keep it safe and official.",
           "nextNodeId": "4B",
-          "score": 15
+          "score": 15,
+          "choiceImage": "images/3A_choice2.jpg"
         },
         {
           "text": "\"Honestly? Pick your battles. Some things aren't worth the fight.\"",
           "nextNodeId": "4C",
-          "score": 10
+          "score": 10,
+          "choiceImage": "images/3A_choice3.jpg"
         }
       ]
     },
@@ -309,7 +338,7 @@
     "3B": {
       "id": "3B",
       "narrationFile": "audio/3B.mp3",
-      "images": ["images/3B_1.jpg", "images/3B_2.jpg"],
+      "sceneImage": "images/3B.jpg",
       "consequence": "You apologized to Marcus and said you wouldn't interfere again. He seemed satisfied. But Tina later told you privately: \"I wish someone had said something sooner. That wasn't the first time he's done that.\"",
       "scene": "A month later, the same patient files a complaint. The investigation traces the breach back to Marcus. Tina is interviewed and mentions that you were there. The compliance officer asks you: \"Did you witness the incident and were you asked not to report it?\"",
       "prompt": "The question is direct. Your answer matters.",
@@ -317,12 +346,14 @@
         {
           "text": "Tell the full truth — what you saw, what you said, and that you backed down.",
           "nextNodeId": "4D",
-          "score": 20
+          "score": 20,
+          "choiceImage": "images/3B_choice1.jpg"
         },
         {
           "text": "Minimize: \"I saw something but it didn't seem serious at the time.\"",
           "nextNodeId": "4E",
-          "score": 5
+          "score": 5,
+          "choiceImage": "images/3B_choice2.jpg"
         }
       ]
     },
@@ -330,7 +361,7 @@
     "3C": {
       "id": "3C",
       "narrationFile": "audio/3C.mp3",
-      "images": ["images/3C_1.jpg", "images/3C_2.jpg"],
+      "sceneImage": "images/3C.jpg",
       "consequence": "You reported Marcus's confrontation to HR. They opened a file but told you it would take time to investigate. Meanwhile, word got around that you \"went to HR on Marcus.\" The break room goes quiet when you walk in.",
       "scene": "Dana calls you in. \"I support what you did — Marcus was out of line. But I need to be honest with you: some people think you escalated too fast. They think you should have tried to work it out person to person first.\" She pauses. \"What do you think?\"",
       "prompt": "Dana's giving you a chance to reflect. What do you say?",
@@ -338,12 +369,14 @@
         {
           "text": "\"Maybe they're right that I could have tried talking to him first. But I don't regret making sure it was documented.\"",
           "nextNodeId": "4A",
-          "score": 25
+          "score": 25,
+          "choiceImage": "images/3C_choice1.jpg"
         },
         {
           "text": "\"I did try — I spoke to him directly first and he came back at me. HR was the right call.\"",
           "nextNodeId": "4B",
-          "score": 20
+          "score": 20,
+          "choiceImage": "images/3C_choice2.jpg"
         }
       ]
     },
@@ -351,7 +384,7 @@
     "3D": {
       "id": "3D",
       "narrationFile": "audio/3D.mp3",
-      "images": ["images/3D_1.jpg", "images/3D_2.jpg"],
+      "sceneImage": "images/3D.jpg",
       "consequence": "You declined the committee. Dana respected your choice but seemed a little disappointed. Life at work settled into a comfortable routine.",
       "scene": "Two months later, another privacy incident occurs — this time more serious. A laptop with patient data is left in an unlocked car. The company responds with mandatory retraining for everyone. During the training session, the facilitator asks: \"Has anyone here ever seen a situation where speaking up could have prevented a problem?\"",
       "prompt": "You have a story. The room is waiting.",
@@ -359,12 +392,14 @@
         {
           "text": "Share your experience — the forms, what you saw, what you learned.",
           "nextNodeId": "4A",
-          "score": 25
+          "score": 25,
+          "choiceImage": "images/3D_choice1.jpg"
         },
         {
           "text": "Stay quiet. That was months ago and you've moved on.",
           "nextNodeId": "4C",
-          "score": 5
+          "score": 5,
+          "choiceImage": "images/3D_choice2.jpg"
         }
       ]
     },
@@ -372,7 +407,7 @@
     "3E": {
       "id": "3E",
       "narrationFile": "audio/3E.mp3",
-      "images": ["images/3E_1.jpg", "images/3E_2.jpg"],
+      "sceneImage": "images/3E.jpg",
       "consequence": "You told the truth — late, but you told it. The response was mixed. Some people respected your honesty. Others wondered why it took so long.",
       "scene": "Dana sits you down for your 90-day review. She's direct: \"You've shown that you have good values, but you've also shown that fear can slow you down. I need people who act on what's right the first time, not the third time.\" She slides a performance improvement plan across the table. \"This isn't punishment. It's a path forward. Are you in?\"",
       "prompt": "A PIP can feel like an ending or a beginning. How do you respond?",
@@ -380,12 +415,14 @@
         {
           "text": "\"I'm in. You're right — I need to be faster at doing the right thing, not just eventually getting there.\"",
           "nextNodeId": "4D",
-          "score": 20
+          "score": 20,
+          "choiceImage": "images/3E_choice1.jpg"
         },
         {
           "text": "\"I think this is unfair. I told the truth and now I'm being punished for it.\"",
           "nextNodeId": "4E",
-          "score": 5
+          "score": 5,
+          "choiceImage": "images/3E_choice2.jpg"
         }
       ]
     },
@@ -393,7 +430,7 @@
     "3F": {
       "id": "3F",
       "narrationFile": "audio/3F.mp3",
-      "images": ["images/3F_1.jpg", "images/3F_2.jpg"],
+      "sceneImage": "images/3F.jpg",
       "consequence": "You continued to avoid the truth. But secrets in a workplace don't stay secret. Your silence became its own kind of statement — people noticed what you didn't say as much as what you did.",
       "scene": "The compliance investigation concludes. Kevin is terminated. As he clears his desk, he looks at you and says, quietly enough that no one else hears: \"You could have said something. You know that, right?\" Then he leaves.",
       "prompt": "Kevin is gone. The office moves on. But you're carrying this. What do you do with it?",
@@ -401,12 +438,14 @@
         {
           "text": "Go to Dana and finally tell her everything. Accept whatever comes.",
           "nextNodeId": "4F",
-          "score": 15
+          "score": 15,
+          "choiceImage": "images/3F_choice1.jpg"
         },
         {
           "text": "Tell yourself it wasn't your fault and try to move forward.",
           "nextNodeId": "4G",
-          "score": 0
+          "score": 0,
+          "choiceImage": "images/3F_choice2.jpg"
         }
       ]
     },
@@ -414,7 +453,7 @@
     "3G": {
       "id": "3G",
       "narrationFile": "audio/3G.mp3",
-      "images": ["images/3G_1.jpg", "images/3G_2.jpg"],
+      "sceneImage": "images/3G.jpg",
       "consequence": "Your willingness to take responsibility — even when it was uncomfortable — didn't go unnoticed. The situation wasn't perfect, but people saw that you owned your part.",
       "scene": "Dana comes to you with an opportunity: the company is rolling out a new ethics training program and they need someone from the floor to help design the scenarios. \"I thought of you,\" she says. \"You've lived through some of this. You know what it actually feels like to face these choices.\"",
       "prompt": "This would put your experience to use — but it also means being visible about your mistakes. What do you say?",
@@ -422,12 +461,14 @@
         {
           "text": "\"I'd be honored. If my experience can help someone else make a better choice faster, it's worth it.\"",
           "nextNodeId": "4A",
-          "score": 30
+          "score": 30,
+          "choiceImage": "images/3G_choice1.jpg"
         },
         {
           "text": "\"I appreciate the offer, but I'd rather keep my head down for a while.\"",
           "nextNodeId": "4B",
-          "score": 10
+          "score": 10,
+          "choiceImage": "images/3G_choice2.jpg"
         }
       ]
     },
@@ -435,7 +476,7 @@
     "3H": {
       "id": "3H",
       "narrationFile": "audio/3H.mp3",
-      "images": ["images/3H_1.jpg", "images/3H_2.jpg"],
+      "sceneImage": "images/3H.jpg",
       "consequence": "You wrote Dana's quick fix — a reminder poster and a checkbox. It was easy to implement and easy to ignore. Three months later, the same kind of incident happened again, in a different department.",
       "scene": "The company brings in an outside compliance consultant. During her interviews, she asks you about the procedure you wrote. \"Is this what you actually recommended, or what you were told to write?\" She's perceptive.",
       "prompt": "She's giving you a chance to be honest about the gap between what you knew was right and what you delivered. What do you say?",
@@ -443,12 +484,14 @@
         {
           "text": "Be honest: \"I knew a more thorough solution was needed. I should have pushed harder for it.\"",
           "nextNodeId": "4D",
-          "score": 20
+          "score": 20,
+          "choiceImage": "images/3H_choice1.jpg"
         },
         {
           "text": "\"That was the solution the team agreed on.\" Deflect responsibility.",
           "nextNodeId": "4E",
-          "score": 5
+          "score": 5,
+          "choiceImage": "images/3H_choice2.jpg"
         }
       ]
     },
@@ -456,7 +499,7 @@
     "4A": {
       "id": "4A",
       "narrationFile": "audio/4A.mp3",
-      "images": ["images/4A_1.jpg", "images/4A_2.jpg", "images/4A_3.jpg"],
+      "sceneImage": "images/4A.jpg",
       "consequence": "You've become someone people look to — not because you're perfect, but because you're honest. That's rarer than it should be.",
       "scene": "Six months into the job. You're eating lunch alone when the CEO visits the office for a town hall. During Q&A, she asks: \"What's one thing we could do better as an organization?\" The room is silent. Everyone's looking at their shoes.",
       "prompt": "You could stay quiet like everyone else. No one would blame you. But you've been building toward this moment for months. What do you do?",
@@ -464,17 +507,20 @@
         {
           "text": "Stand up and share a thoughtful, specific suggestion based on what you've seen — with respect, but without sugar-coating it.",
           "nextNodeId": "end_excellent",
-          "score": 30
+          "score": 30,
+          "choiceImage": "images/4A_choice1.jpg"
         },
         {
           "text": "Offer something positive but vague: \"I think we're on the right track.\"",
           "nextNodeId": "end_good",
-          "score": 15
+          "score": 15,
+          "choiceImage": "images/4A_choice2.jpg"
         },
         {
           "text": "Stay silent. You've done enough.",
           "nextNodeId": "end_adequate",
-          "score": 5
+          "score": 5,
+          "choiceImage": "images/4A_choice3.jpg"
         }
       ]
     },
@@ -482,7 +528,7 @@
     "4B": {
       "id": "4B",
       "narrationFile": "audio/4B.mp3",
-      "images": ["images/4B_1.jpg", "images/4B_2.jpg"],
+      "sceneImage": "images/4B.jpg",
       "consequence": "You played it safe. Nothing went wrong, but nothing changed either. You're seen as reliable but not remarkable.",
       "scene": "At your six-month review, Dana says: \"You're solid. You do good work. But I see more in you than you're showing. I think you hold back when it matters.\" She asks you to set a professional development goal.",
       "prompt": "What goal do you set?",
@@ -490,12 +536,14 @@
         {
           "text": "\"I want to be someone who speaks up consistently — not just when it's easy.\"",
           "nextNodeId": "end_good",
-          "score": 20
+          "score": 20,
+          "choiceImage": "images/4B_choice1.jpg"
         },
         {
           "text": "\"I want to improve my technical skills and get certified.\"",
           "nextNodeId": "end_adequate",
-          "score": 10
+          "score": 10,
+          "choiceImage": "images/4B_choice2.jpg"
         }
       ]
     },
@@ -503,7 +551,7 @@
     "4C": {
       "id": "4C",
       "narrationFile": "audio/4C.mp3",
-      "images": ["images/4C_1.jpg", "images/4C_2.jpg"],
+      "sceneImage": "images/4C.jpg",
       "consequence": "You've settled into a pattern of doing just enough and avoiding friction. It's comfortable, but something gnaws at you — a sense that you're capable of more.",
       "scene": "A new employee approaches you, nervous on their first day. \"Any advice?\" they ask. You remember being exactly where they are — uncertain, wanting to do the right thing, not sure if it was safe to.",
       "prompt": "What advice do you give?",
@@ -511,12 +559,14 @@
         {
           "text": "\"Do the right thing even when it's hard. I wish I'd done that more consistently when I started.\"",
           "nextNodeId": "end_adequate",
-          "score": 15
+          "score": 15,
+          "choiceImage": "images/4C_choice1.jpg"
         },
         {
           "text": "\"Keep your head down and don't make waves until you've got some seniority.\"",
           "nextNodeId": "end_poor",
-          "score": 0
+          "score": 0,
+          "choiceImage": "images/4C_choice2.jpg"
         }
       ]
     },
@@ -524,7 +574,7 @@
     "4D": {
       "id": "4D",
       "narrationFile": "audio/4D.mp3",
-      "images": ["images/4D_1.jpg", "images/4D_2.jpg"],
+      "sceneImage": "images/4D.jpg",
       "consequence": "You accepted accountability for the delays in your honesty. It wasn't easy. But by owning the gap between your values and your actions, you created room to grow.",
       "scene": "At your six-month mark, Dana updates your file. The PIP is closed — you met every benchmark. She says: \"You know what I respect most? You didn't pretend you were perfect. You showed me you could learn.\"",
       "prompt": "She asks if you have anything to add before she closes the review.",
@@ -532,12 +582,14 @@
         {
           "text": "\"I've learned that integrity isn't about never making mistakes. It's about how fast you correct them.\"",
           "nextNodeId": "end_good",
-          "score": 25
+          "score": 25,
+          "choiceImage": "images/4D_choice1.jpg"
         },
         {
           "text": "\"I'm just glad it's over.\"",
           "nextNodeId": "end_adequate",
-          "score": 10
+          "score": 10,
+          "choiceImage": "images/4D_choice2.jpg"
         }
       ]
     },
@@ -545,7 +597,7 @@
     "4E": {
       "id": "4E",
       "narrationFile": "audio/4E.mp3",
-      "images": ["images/4E_1.jpg", "images/4E_2.jpg"],
+      "sceneImage": "images/4E.jpg",
       "consequence": "You continued to deflect and minimize. People around you noticed. Trust, once eroded, is very hard to rebuild.",
       "scene": "At your six-month review, Dana is direct: \"You have skills, but I can't recommend you for advancement. When things get hard, you go quiet or you spin. I need people I can count on to tell me the truth, even when it's uncomfortable.\"",
       "prompt": "This is a crossroads. What do you say?",
@@ -553,12 +605,14 @@
         {
           "text": "\"You're right. I've been protecting myself instead of doing what's right. I want to change that.\"",
           "nextNodeId": "end_adequate",
-          "score": 15
+          "score": 15,
+          "choiceImage": "images/4E_choice1.jpg"
         },
         {
           "text": "\"I think that's unfair. I've done everything asked of me.\"",
           "nextNodeId": "end_poor",
-          "score": 0
+          "score": 0,
+          "choiceImage": "images/4E_choice2.jpg"
         }
       ]
     },
@@ -566,7 +620,7 @@
     "4F": {
       "id": "4F",
       "narrationFile": "audio/4F.mp3",
-      "images": ["images/4F_1.jpg", "images/4F_2.jpg"],
+      "sceneImage": "images/4F.jpg",
       "consequence": "You finally told Dana everything — weeks too late, after Kevin was already gone. She listened quietly. \"I wish you'd come to me sooner,\" she said. \"But I'm glad you came at all.\"",
       "scene": "Dana doesn't fire you, but she's honest: \"Trust is built in drops and lost in buckets. You've got a lot of rebuilding to do.\" She offers you a choice — stay and prove yourself over the next six months, or transfer to another department for a fresh start.",
       "prompt": "What do you choose?",
@@ -574,12 +628,14 @@
         {
           "text": "Stay. Face the people you let down and earn back their trust.",
           "nextNodeId": "end_adequate",
-          "score": 15
+          "score": 15,
+          "choiceImage": "images/4F_choice1.jpg"
         },
         {
           "text": "Transfer. Sometimes a clean slate is the honest choice too.",
           "nextNodeId": "end_poor",
-          "score": 5
+          "score": 5,
+          "choiceImage": "images/4F_choice2.jpg"
         }
       ]
     },
@@ -587,7 +643,7 @@
     "4G": {
       "id": "4G",
       "narrationFile": "audio/4G.mp3",
-      "images": ["images/4G_1.jpg", "images/4G_2.jpg"],
+      "sceneImage": "images/4G.jpg",
       "consequence": "You told yourself it wasn't your problem. But Kevin lost his job, and you carry the knowledge that you could have changed that outcome.",
       "scene": "Three months later, you run into Kevin at the grocery store. He's working a register. He sees you and nods — no anger, just a tired recognition. He says: \"I'm doing okay. I hope you are too.\"",
       "prompt": "Kevin's moved on. Can you?",
@@ -595,12 +651,14 @@
         {
           "text": "Tell Kevin you're sorry. Mean it.",
           "nextNodeId": "end_poor",
-          "score": 10
+          "score": 10,
+          "choiceImage": "images/4G_choice1.jpg"
         },
         {
           "text": "Nod back and walk away. Some things are better left unsaid.",
           "nextNodeId": "end_lowest",
-          "score": 0
+          "score": 0,
+          "choiceImage": "images/4G_choice2.jpg"
         }
       ]
     },
@@ -608,7 +666,7 @@
     "end_excellent": {
       "id": "end_excellent",
       "narrationFile": "audio/end_excellent.mp3",
-      "images": ["images/end_excellent_1.jpg", "images/end_excellent_2.jpg", "images/end_excellent_3.jpg"],
+      "sceneImage": "images/end_excellent.jpg",
       "isFinal": true,
       "consequence": "",
       "scene": "",
@@ -621,7 +679,7 @@
     "end_good": {
       "id": "end_good",
       "narrationFile": "audio/end_good.mp3",
-      "images": ["images/end_good_1.jpg", "images/end_good_2.jpg"],
+      "sceneImage": "images/end_good.jpg",
       "isFinal": true,
       "consequence": "",
       "scene": "",
@@ -634,7 +692,7 @@
     "end_adequate": {
       "id": "end_adequate",
       "narrationFile": "audio/end_adequate.mp3",
-      "images": ["images/end_adequate_1.jpg", "images/end_adequate_2.jpg"],
+      "sceneImage": "images/end_adequate.jpg",
       "isFinal": true,
       "consequence": "",
       "scene": "",
@@ -647,7 +705,7 @@
     "end_poor": {
       "id": "end_poor",
       "narrationFile": "audio/end_poor.mp3",
-      "images": ["images/end_poor_1.jpg", "images/end_poor_2.jpg"],
+      "sceneImage": "images/end_poor.jpg",
       "isFinal": true,
       "consequence": "",
       "scene": "",
@@ -660,7 +718,7 @@
     "end_lowest": {
       "id": "end_lowest",
       "narrationFile": "audio/end_lowest.mp3",
-      "images": ["images/end_lowest_1.jpg", "images/end_lowest_2.jpg"],
+      "sceneImage": "images/end_lowest.jpg",
       "isFinal": true,
       "consequence": "",
       "scene": "",
